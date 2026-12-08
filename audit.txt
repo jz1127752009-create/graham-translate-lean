@@ -1,0 +1,214 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Build completed successfully.
+
+def Graham.ArticleTheoremTwo : Prop :=
+∀ (A : Finset ℤ) (hA : A.Nonempty),
+  2 ≤ A.card →
+    ∀ (n : ℕ) [inst : NeZero n],
+      2 ^ (32 * A.card * (A.max' hA - A.min' hA).toNat) ≤ n →
+        Graham.ExactMaximum (Graham.orbit (Finset.image (fun a => ↑a) A)) (2 ^ (n - A.card))
+Graham.article_of_certificates : (∀ (A : Finset ℤ) (ha : A.Nonempty),
+    2 ≤ A.card →
+      ∀ (n : ℕ) [inst : NeZero n],
+        2 ^ (32 * A.card * (A.max' ha - A.min' ha).toNat) ≤ n →
+          Nonempty (Graham.Certificate (Graham.orbit (Finset.image (fun a => ↑a) A)) (2 ^ A.card)⁻¹)) →
+  Graham.ArticleTheoremTwo
+'Graham.article_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.article_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.cyclic_two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.exactMaximum_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.consistent_legal_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.quantitative_legal_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.realize_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.marked_window_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.legal_pair_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.legal_rows_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.interval_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.partition_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.paired_floor_from_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.exceptional_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.cut_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.certificate_spectral_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graham.sharp_of_cut_estimates : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (B : Finset (Finset V)),
+  ∀ L ∈ B,
+    ∀ (d n : ℕ),
+      2 ^ (32 * L.card * d) ≤ n →
+        1 ≤ d →
+          2 ≤ L.card →
+            let r := n / (2 * (6 * d + 1));
+            let q := 2 ^ L.card;
+            let b := q ^ (2 * (5 * d + 1));
+            let K := 2 * d + 8 * (5 * d + 1) * q * b;
+            let p := (↑q)⁻¹;
+            let η := (↑(q * b))⁻¹;
+            ∀ (W : Fin r → Finset V → ℝ) (star : Finset V → ℝ),
+              (∀ (j : Fin r) (D : Finset V), 0 ≤ W j D) →
+                (∀ (D : Finset V), 0 ≤ star D) →
+                  (∀ (j : Fin r), ∑ D, W j D = 1) →
+                    ∑ D, star D = 1 →
+                      (∀ (D : Finset V), ¬Graham.Blocking B D → (∀ (j : Fin r), W j D = 0) ∧ star D = 0) →
+                        (∀ (T : Finset V),
+                            (∃ j base,
+                                Graham.fourier (W j) T = Graham.fourier star T ∧
+                                  (∀ (i : Fin r), i ≠ j → Graham.fourier (W i) T = base) ∧ 0 ≤ p + (1 - p) * base) ∨
+                              ∃ E, E.card ≤ K ∧ ∀ j ∉ E, η ≤ p + (1 - p) * Graham.fourier (W j) T) →
+                          Graham.ExactMaximum B (2 ^ (Fintype.card V - L.card))
+'Graham.sharp_of_cut_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.theorem2_at_modulus_of_13_15 : ∀ (A : Finset ℤ) (hA : A.Nonempty),
+  2 ≤ A.card →
+    ∀ (n : ℕ) [inst : NeZero n],
+      2 ^ (32 * A.card * (A.max' hA - A.min' hA).toNat) ≤ n →
+        let X := Finset.image (fun a => ↑a) A;
+        let r := n / (2 * (6 * (A.max' hA - A.min' hA).toNat + 1));
+        let p := (2 ^ A.card)⁻¹;
+        ∀ (W : Fin r → Finset (ZMod n) → ℝ) (star : Finset (ZMod n) → ℝ),
+          (∀ (i : Fin r), ∑ D, W i D = 1) →
+            ∑ D, star D = 1 →
+              (∀ (D : Finset (ZMod n)), ¬Graham.Blocking (Graham.orbit X) D → (∀ (i : Fin r), W i D = 0) ∧ star D = 0) →
+                (∀ (T : Finset (ZMod n)), -p ≤ Graham.fourier (Graham.pairedMass p W star) T) →
+                  Graham.ExactMaximum (Graham.orbit X) (2 ^ (n - A.card))
+'Graham.theorem2_at_modulus_of_13_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.lemma8_all_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graham.cut_law_blocking : ∀ {J : Type u_1} [inst : Fintype J] {n : ℕ} [inst_1 : NeZero n] {Ω : J → Type u_2}
+  [inst_2 : (j : J) → Fintype (Ω j)] {V : Type u_3} [inst_3 : AddCommGroup V] [inst_4 : Fintype V]
+  [inst_5 : DecidableEq V] [inst_6 : Module (ZMod 2) V] (A : Finset ℤ) (d : ℤ),
+  0 ≤ d →
+    0 ∈ A →
+      d ∈ A →
+        (∀ a ∈ A, 0 ≤ a ∧ a ≤ d) →
+          Fintype.card V = 2 ^ A.card →
+            ∀ (lo hi : J → ℤ),
+              (∀ (y : ZMod n), ∃ j, ∃ z ∈ Finset.Ico (lo j) (hi j), ↑z = y) →
+                ∀ (cols : (j : J) → Ω j → ℤ → V) (row : (j : J) → Ω j → V →+ ZMod 2) (w : (j : J) → Ω j → ℝ),
+                  (∀ (j : J) (a : Ω j), 0 ≤ w j a) →
+                    (∀ (j : J), ∑ a, w j a = 1) →
+                      (∀ (j : J) (a : Ω j), w j a ≠ 0 → Graham.legalOn A (Finset.Ico (lo j + d) (hi j)) (cols j a)) →
+                        (∀ (j : J) (a : Ω j), w j a ≠ 0 → row j a ≠ 0) →
+                          let W :=
+                            Graham.partitionMass w (Graham.prefixSites lo d) (Graham.freeRowSites lo hi d cols row);
+                          (∀ (D : Finset (ZMod n)), 0 ≤ W D) ∧
+                            ∑ D, W D = 1 ∧
+                              ∀ (D : Finset (ZMod n)),
+                                ¬Graham.Blocking (Graham.orbit (Finset.image (fun x => ↑x) A)) D → W D = 0
+'Graham.cut_law_blocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.pair_lifts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.all_lifts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graham.lemma14_of_short_coefficients : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {r : ℕ}
+  (B R : Finset V),
+  R ⊆ B →
+    1 < r →
+      0 < B.card →
+        ∀ (W : Fin r → Finset V → ℝ) (star : Finset V → ℝ),
+          (∀ (j : Fin r), ∑ D, W j D = 1) →
+            ∑ D, star D = 1 →
+              (∀ T ⊆ B, T ≠ ∅ → Graham.fourier (Graham.pairedMass (2 ^ B.card)⁻¹ W star) T = -(2 ^ B.card)⁻¹) →
+                (∑ D, if D ∩ B = R then ∑ j, W j D - star D else 0) =
+                  ((↑r - 1) * if R = ∅ then 0 else 1) / (2 ^ B.card - 1)
+'Graham.lemma14_of_short_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.paired_average_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.last_column_event_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.interval_basic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.testedStep_emission' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.two_window_success : ∀ (A : Finset ℤ) (d : ℕ),
+  0 ∈ A →
+    (∀ i ∈ A, i < ↑d) →
+      ∀ (f g : Graham.Column (A.card + 1) →+ ZMod 2),
+        f ≠ 0 →
+          g ≠ 0 →
+            ∀ (e₁ e₂ : ZMod 2) (gap : ℕ) (s : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1))),
+              let m := 5 * d + 1;
+              let run := fun l e tail => Graham.testedBlock (fun j v => l v = Graham.windowBit d e j) tail 0 m;
+              (2 ^ (A.card + 1))⁻¹ ^ (2 * m) ≤
+                run f e₁ (Graham.testedBlock (fun x x => True) (run g e₂ fun x => 1) 0 gap) s
+'Graham.two_window_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.supplement_cut_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.first_success_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.supplement_cut_budget : ∀ (k d n : ℕ),
+  2 ≤ k →
+    1 ≤ d →
+      2 ^ (32 * k * d) ≤ n →
+        let q := 2 ^ k;
+        let h := 6 * d + 1;
+        let m := 5 * d + 1;
+        let b := q ^ (2 * m);
+        let K := 2 * d + 8 * m * q * b;
+        1 + 4 * (K + 1) * q * b ≤ n / (2 * h)
+'Graham.pathMass_step_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.joint_path_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.testedBlock_product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.two_window_product_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.finite_pair_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.wide_set_zero : ∀ (A : Finset ℤ) (d : ℕ),
+  0 ∈ A →
+    (∀ i ∈ A, i < ↑d) →
+      ∀ (U : Finset ℤ) (hU : U.Nonempty),
+        5 * ↑d + 1 ≤ U.max' hU - U.min' hU →
+          ∀ (π : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1)) → ℝ),
+            (∀ (s : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1))), 0 ≤ π s) →
+              ∑ s, π s = 1 →
+                let m := 5 * d + 1;
+                let t := U.min' hU - 3 * ↑d;
+                let gap := (U.max' hU - U.min' hU).toNat - m;
+                let q := 2 ^ (A.card + 1);
+                q⁻¹ ^ (2 * m) / q ≤
+                  ∑ s,
+                    π s *
+                      ∑ x,
+                        if ∑ i ∈ U, Graham.extendWord s t x i = 0 then
+                          Graham.pathMass Graham.legalEmission (List.ofFn x) s
+                        else 0
+'Graham.wide_set_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Graham.OriginalTheoremTwo : Prop :=
+∀ (A : Finset ℤ) (hA : A.Nonempty),
+  2 ≤ A.card →
+    ∀ (n : ℕ) [inst : NeZero n],
+      2 ^ (32 * A.card * (A.max' hA - A.min' hA).toNat) ≤ n →
+        Graham.extremalValue (Graham.orbit (Finset.image (fun a => ↑a) A)) = 2 ^ (n - A.card)
+Graham.original_iff_rewritten : Graham.OriginalTheoremTwo ↔ Graham.ArticleTheoremTwo
+'Graham.extremalValue_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.original_iff_rewritten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.original_shifted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.all_pairs_fail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.all_fail_word_mass : ∀ (A : Finset ℤ) (d : ℕ),
+  0 ∈ A →
+    (∀ i ∈ A, i < ↑d) →
+      ∀ (f₁ f₂ : Graham.Column (A.card + 1) →+ ZMod 2),
+        f₁ ≠ 0 →
+          f₂ ≠ 0 →
+            ∀ (ps : List Graham.PairPlacement) (π : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1)) → ℝ),
+              (∀ (s : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1))), 0 ≤ π s) →
+                ∑ s, π s = 1 →
+                  (∑ x,
+                      if Graham.missesEvery d f₁ f₂ ps x then Graham.wordMass π Graham.legalEmission (List.ofFn x)
+                      else 0) ≤
+                    (1 - (2 ^ (A.card + 1))⁻¹ ^ (2 * (5 * d + 1))) ^ ps.length
+'Graham.all_fail_word_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.finite_first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.finite_character_le_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graham.placed_character_bound : ∀ (A : Finset ℤ) (d : ℕ),
+  0 ∈ A →
+    (∀ i ∈ A, i < ↑d) →
+      ∀ (f₁ f₂ : Graham.Column (A.card + 1) →+ ZMod 2),
+        f₁ ≠ 0 →
+          f₂ ≠ 0 →
+            ∀ (ps : List Graham.PairPlacement) (s : Graham.Memory (insert (↑d) A) d (Graham.Column (A.card + 1)))
+              (t : ℤ) (U : Finset ℤ) (B C : Fin ps.length → Graham.MarkedBlock (Graham.Column (A.card + 1)) (↑d) U),
+              (∀ (j : Fin ps.length), Disjoint (B j).tested (C j).tested) →
+                (∀ (j : Fin ps.length), (B j).tested ⊆ Finset.Ico t (t + ↑(Graham.placementSites d ps))) →
+                  (∀ (j : Fin ps.length), (C j).tested ⊆ Finset.Ico t (t + ↑(Graham.placementSites d ps))) →
+                    (∀ (j i : Fin ps.length), i < j → ∀ L ∈ [B j, C j], ∀ E ∈ [B i, C i], Disjoint L.tested E.tested) →
+                      (∀ (j : Fin ps.length), (B j).form ≠ (C j).form) →
+                        (∀ (j : Fin ps.length), (C j).form ≠ 0) →
+                          (∀ (x : Fin (Graham.placementSites d ps) → Graham.Column (A.card + 1)),
+                              (∀ (i : Fin ps.length),
+                                  ¬((B i).matches (Graham.extendWord s t x) ∧
+                                      (C i).matches (Graham.extendWord s t x))) →
+                                Graham.missesEvery d f₁ f₂ ps x) →
+                            ∀ (χ : Graham.Column (A.card + 1) → ℝ),
+                              ∑ v, χ v = 0 →
+                                (∀ (v : Graham.Column (A.card + 1)), |χ v| ≤ 1) →
+                                  |∑ x,
+                                        Graham.pathMass Graham.legalEmission (List.ofFn x) s *
+                                          χ (∑ l ∈ U, Graham.extendWord s t x l)| ≤
+                                    (1 - (2 ^ (A.card + 1))⁻¹ ^ (2 * (5 * d + 1))) ^ ps.length
+'Graham.placed_character_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

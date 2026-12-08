@@ -1,0 +1,30 @@
+name: Lean verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch dependencies and build
+        run: |
+          lake update
+          lake exe cache get
+          lake build
+      - name: Check theorem statements and axiom dependencies
+        shell: bash
+        run: |
+          lake env lean GrahamAudit.lean | tee "$RUNNER_TEMP/graham-audit.txt"
+          if grep -wq sorryAx "$RUNNER_TEMP/graham-audit.txt"; then
+            echo "An audited declaration depends on an unfinished proof."
+            exit 1
+          fi
